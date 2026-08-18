@@ -1,0 +1,1342 @@
+/* =====================================
+   全局设置
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        "Noto Serif SC",
+        "Source Han Serif SC",
+        "Songti SC",
+        "SimSun",
+        serif;
+
+    color: #332b25;
+
+    background:
+        linear-gradient(
+            rgba(255, 252, 244, 0.95),
+            rgba(247, 241, 228, 0.96)
+        );
+
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   导航栏
+===================================== */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 72px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    z-index: 1000;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            rgba(30, 25, 20, 0.65),
+            rgba(30, 25, 20, 0.2)
+        );
+
+    backdrop-filter: blur(8px);
+
+    transition: 0.4s;
+}
+
+.navbar.scrolled {
+
+    background: rgba(42, 34, 27, 0.95);
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.15);
+}
+
+
+.logo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1.1;
+}
+
+.logo-small {
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    opacity: 0.75;
+}
+
+.logo-main {
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+    letter-spacing: 5px;
+}
+
+
+nav {
+
+    display: flex;
+
+    gap: 42px;
+}
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    position: relative;
+
+    transition: 0.3s;
+}
+
+nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: -8px;
+
+    width: 0;
+
+    height: 1px;
+
+    background: #d9b878;
+
+    transition: 0.3s;
+
+    transform: translateX(-50%);
+}
+
+nav a:hover {
+
+    color: #e0c184;
+}
+
+nav a:hover::after {
+
+    width: 100%;
+}
+
+
+.menu-btn {
+
+    display: none;
+
+    background: none;
+
+    border: none;
+
+    color: white;
+
+    font-size: 25px;
+}
+
+
+/* =====================================
+   Hero
+===================================== */
+
+.hero {
+
+    height: 100vh;
+
+    min-height: 650px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    color: white;
+
+    background-image:
+        url("images/hero.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    overflow: hidden;
+}
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(30,25,20,0.35),
+            rgba(30,25,20,0.55)
+        );
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+
+    padding: 30px;
+
+    animation: heroEnter 1.5s ease;
+}
+
+
+.hero-subtitle {
+
+    letter-spacing: 7px;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+
+    opacity: 0.9;
+}
+
+.hero h1 {
+
+    font-size: clamp(65px, 10vw, 120px);
+
+    letter-spacing: 20px;
+
+    font-weight: 500;
+
+    margin-left: 20px;
+}
+
+.hero h2 {
+
+    font-size: 23px;
+
+    font-weight: normal;
+
+    letter-spacing: 8px;
+
+    margin-top: 10px;
+}
+
+.hero-line {
+
+    width: 70px;
+
+    height: 1px;
+
+    background: #d8bd82;
+
+    margin: 30px auto;
+}
+
+.hero-description {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    font-size: 15px;
+
+    line-height: 2.2;
+
+    color: rgba(255,255,255,0.9);
+}
+
+.hero-button {
+
+    display: inline-block;
+
+    margin-top: 35px;
+
+    padding: 11px 30px;
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    color: white;
+
+    text-decoration: none;
+
+    transition: 0.4s;
+}
+
+.hero-button span {
+
+    margin-left: 15px;
+}
+
+.hero-button:hover {
+
+    background: white;
+
+    color: #40362e;
+}
+
+
+.scroll-hint {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    opacity: 0.8;
+}
+
+.scroll-hint span {
+
+    display: block;
+
+    width: 1px;
+
+    height: 35px;
+
+    background: white;
+
+    margin: 0 auto 10px;
+}
+
+
+/* =====================================
+   通用标题
+===================================== */
+
+.section-title {
+
+    text-align: center;
+
+    margin-bottom: 70px;
+}
+
+.section-title p {
+
+    color: #a5793c;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 10px;
+}
+
+.section-title h2 {
+
+    font-size: 35px;
+
+    font-weight: 500;
+
+    letter-spacing: 7px;
+}
+
+
+/* =====================================
+   引言
+===================================== */
+
+.intro {
+
+    padding: 130px 10% 110px;
+
+    text-align: center;
+}
+
+.intro-text {
+
+    max-width: 780px;
+
+    margin: auto;
+
+    color: #675e55;
+
+    font-size: 16px;
+
+    line-height: 2.4;
+}
+
+
+/* =====================================
+   人文部分
+===================================== */
+
+.section {
+
+    padding: 100px 7%;
+}
+
+.section-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    color: #9d7138;
+}
+
+.section-heading h2 {
+
+    font-size: 40px;
+
+    font-weight: 500;
+
+    letter-spacing: 8px;
+}
+
+.section-heading > p {
+
+    width: 430px;
+
+    color: #746a61;
+
+    font-size: 14px;
+}
+
+
+/* =====================================
+   人文卡片
+===================================== */
+
+.humanity-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        1fr;
+
+    grid-template-rows:
+        330px
+        330px;
+
+    gap: 25px;
+}
+
+.feature-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #eee7d8;
+}
+
+.feature-card.large {
+
+    grid-row: 1 / 3;
+}
+
+.feature-card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.8s;
+}
+
+.feature-card:hover img {
+
+    transform: scale(1.05);
+}
+
+.card-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: end;
+
+    padding: 40px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,0,0,0.75)
+        );
+}
+
+.card-overlay span {
+
+    color: #e0c083;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+.card-overlay h3 {
+
+    font-size: 32px;
+
+    font-weight: normal;
+
+    letter-spacing: 6px;
+}
+
+.card-overlay p {
+
+    font-size: 13px;
+
+    opacity: 0.9;
+}
+
+
+/* =====================================
+   普通卡片
+===================================== */
+
+.card-text {
+
+    padding: 25px 30px;
+
+    background: #f8f4ea;
+
+    height: 100%;
+}
+
+.card-text span {
+
+    font-size: 12px;
+
+    color: #a4773d;
+
+    letter-spacing: 2px;
+}
+
+.card-text h3 {
+
+    font-size: 25px;
+
+    margin: 8px 0;
+}
+
+.card-text p {
+
+    color: #756c62;
+
+    font-size: 13px;
+}
+
+.card-text a {
+
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: #9c7038;
+
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+
+/* =====================================
+   分类
+===================================== */
+
+.culture-category {
+
+    padding: 120px 7%;
+
+    background:
+        linear-gradient(
+            120deg,
+            #eee5d4,
+            #f8f3e8
+        );
+}
+
+.category-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+.category-card {
+
+    padding: 45px 40px;
+
+    min-height: 260px;
+
+    background:
+        rgba(255,255,255,0.65);
+
+    border: 1px solid rgba(120,100,70,0.12);
+
+    transition: 0.4s;
+}
+
+.category-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 20px 40px rgba(80,60,40,0.1);
+}
+
+.category-number {
+
+    color: #b2874a;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 30px;
+}
+
+.category-card h3 {
+
+    font-size: 25px;
+
+    font-weight: normal;
+}
+
+.category-card p {
+
+    color: #766e65;
+
+    font-size: 14px;
+
+    margin: 15px 0 25px;
+}
+
+.category-card span {
+
+    color: #a4783b;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =====================================
+   自然陕西
+===================================== */
+
+.nature-section {
+
+    height: 650px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    color: white;
+}
+
+.nature-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(25,30,25,0.35),
+            rgba(25,30,25,0.55)
+        ),
+        url("images/qinling.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    transform: scale(1.02);
+}
+
+.nature-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 700px;
+
+    margin-left: 10%;
+}
+
+.nature-content > span {
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    color: #d7c18e;
+}
+
+.nature-content h2 {
+
+    font-size: 70px;
+
+    font-weight: normal;
+
+    letter-spacing: 15px;
+
+    margin: 10px 0;
+}
+
+.nature-line {
+
+    width: 80px;
+
+    height: 1px;
+
+    background: #d7c18e;
+
+    margin: 25px 0;
+}
+
+.nature-content p {
+
+    font-size: 15px;
+
+    line-height: 2.3;
+
+    max-width: 600px;
+}
+
+
+/* =====================================
+   自然景观
+===================================== */
+
+.nature-gallery {
+
+    padding: 120px 7%;
+}
+
+.landscape-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 35px;
+}
+
+.landscape-card {
+
+    display: grid;
+
+    grid-template-columns:
+        45%
+        55%;
+
+    background: #f3ede0;
+
+    min-height: 230px;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+}
+
+.landscape-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 30px rgba(50,40,30,0.12);
+}
+
+.landscape-card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.landscape-card > div {
+
+    padding: 30px;
+}
+
+.landscape-card span {
+
+    font-size: 10px;
+
+    color: #a3763c;
+
+    letter-spacing: 2px;
+}
+
+.landscape-card h3 {
+
+    font-size: 25px;
+
+    margin: 7px 0;
+}
+
+.landscape-card p {
+
+    color: #746c62;
+
+    font-size: 13px;
+}
+
+
+/* =====================================
+   时间轴
+===================================== */
+
+.timeline-section {
+
+    padding: 120px 8%;
+
+    background: #302b26;
+
+    color: white;
+}
+
+.timeline-section .section-title p {
+
+    color: #c8a96d;
+}
+
+.timeline {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    position: relative;
+
+    gap: 40px;
+}
+
+.timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 18px;
+
+    left: 0;
+
+    right: 0;
+
+    height: 1px;
+
+    background: rgba(255,255,255,0.25);
+}
+
+.timeline-item {
+
+    position: relative;
+
+    padding-top: 55px;
+}
+
+.timeline-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 12px;
+
+    left: 0;
+
+    width: 12px;
+
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #c7a568;
+
+    border: 4px solid #302b26;
+}
+
+.timeline-item span {
+
+    color: #c6a86c;
+
+    font-size: 12px;
+}
+
+.timeline-item h3 {
+
+    font-size: 30px;
+
+    margin: 10px 0;
+}
+
+.timeline-item p {
+
+    color: #bbb2a8;
+
+    font-size: 13px;
+}
+
+
+/* =====================================
+   精选
+===================================== */
+
+.featured {
+
+    padding: 130px 8%;
+}
+
+.featured-container {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+.featured-image {
+
+    overflow: hidden;
+}
+
+.featured-image img {
+
+    width: 100%;
+
+    display: block;
+
+    transition: 0.8s;
+}
+
+.featured-image:hover img {
+
+    transform: scale(1.04);
+}
+
+.featured-text span {
+
+    color: #a4773d;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+}
+
+.featured-text h2 {
+
+    font-size: 40px;
+
+    font-weight: normal;
+
+    margin: 15px 0 25px;
+
+    letter-spacing: 5px;
+}
+
+.featured-text p {
+
+    color: #71685f;
+
+    font-size: 14px;
+
+    line-height: 2.3;
+}
+
+.featured-text button {
+
+    margin-top: 30px;
+
+    padding: 12px 30px;
+
+    border: none;
+
+    background: #8f6130;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: 0.3s;
+}
+
+.featured-text button:hover {
+
+    background: #5f3f20;
+}
+
+
+/* =====================================
+   关于
+===================================== */
+
+.about-section {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 100px;
+
+    padding: 120px 12%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e7decc,
+            #f5f0e5
+        );
+}
+
+.about-section span {
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: #9c713b;
+}
+
+.about-section h2 {
+
+    font-size: 43px;
+
+    font-weight: normal;
+
+    line-height: 1.6;
+
+    letter-spacing: 5px;
+}
+
+.about-section p {
+
+    align-self: center;
+
+    color: #71675c;
+
+    line-height: 2.5;
+}
+
+
+/* =====================================
+   Footer
+===================================== */
+
+footer {
+
+    padding: 70px 8%;
+
+    text-align: center;
+
+    background: #28231f;
+
+    color: white;
+}
+
+.footer-logo {
+
+    font-size: 25px;
+
+    letter-spacing: 8px;
+}
+
+footer p {
+
+    color: #aaa097;
+
+    margin-top: 10px;
+}
+
+.footer-line {
+
+    width: 50px;
+
+    height: 1px;
+
+    background: #b9955b;
+
+    margin: 25px auto;
+}
+
+footer small {
+
+    color: #77706a;
+
+    font-size: 10px;
+}
+
+
+/* =====================================
+   动画
+===================================== */
+
+@keyframes heroEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(50px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.reveal.active {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =====================================
+   手机端
+===================================== */
+
+@media (max-width: 900px) {
+
+    nav {
+
+        display: none;
+    }
+
+    .menu-btn {
+
+        display: block;
+    }
+
+    .hero h1 {
+
+        font-size: 60px;
+
+        letter-spacing: 10px;
+    }
+
+    .section-heading {
+
+        display: block;
+    }
+
+    .section-heading > p {
+
+        width: auto;
+
+        margin-top: 20px;
+    }
+
+    .humanity-grid {
+
+        grid-template-columns: 1fr;
+
+        grid-template-rows: auto;
+    }
+
+    .feature-card.large {
+
+        grid-row: auto;
+
+        height: 400px;
+    }
+
+    .feature-card {
+
+        min-height: 300px;
+    }
+
+    .category-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .landscape-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+
+        grid-template-columns: 1fr;
+    }
+
+    .timeline::before {
+
+        display: none;
+    }
+
+    .featured-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+    .about-section {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .hero h1 {
+
+        font-size: 45px;
+
+        letter-spacing: 7px;
+    }
+
+    .hero h2 {
+
+        font-size: 17px;
+
+        letter-spacing: 4px;
+    }
+
+    .hero-description {
+
+        font-size: 13px;
+    }
+
+    .nature-content {
+
+        margin: 0 8%;
+
+        width: auto;
+    }
+
+    .nature-content h2 {
+
+        font-size: 48px;
+
+        letter-spacing: 8px;
+    }
+
+    .landscape-card {
+
+        grid-template-columns: 1fr;
+    }
+
+    .landscape-card img {
+
+        height: 220px;
+    }
+
+    .featured-text h2 {
+
+        font-size: 30px;
+    }
+
+}
